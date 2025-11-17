@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="ion-text-center">
+      Mis Cupones
+    </ion-title>
+
+    <!-- Slot sirve para posicionar elementos en diferentes partes del ion-toolbar -->
+    <!-- Lines sirve para definir si se quiere que el ion-item tenga lineas de separacion -->
+    <ion-item slot="end" color="transparent" lines="end" (click)="startCamera()">
+        <ion-icon name="camera-outline"></ion-icon>
+    </ion-item>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+    <ion-segment>
+        <ion-segment-button value="candies" content-id="candies">
+            <ion-label>Dulces</ion-label>
+        </ion-segment-button>
+
+        <ion-segment-button value="drinks" content-id="drinks">
+            <ion-label>Bebidas</ion-label>
+        </ion-segment-button>
+
+        <ion-segment-button value="meats" content-id="meats">
+            <ion-label>Carnes</ion-label>
+        </ion-segment-button>
+    </ion-segment>
+
+    <ion-segment-view>
+
+        <ion-segment-content id="candies">
+            <ng-container [ngTemplateOutlet]="couponTemplate" [ngTemplateOutletContext]="{ category: 'candies'}">
+            </ng-container>
+        </ion-segment-content>
+
+        <ion-segment-content id="drinks">
+            <ng-container [ngTemplateOutlet]="couponTemplate" [ngTemplateOutletContext]="{ category: 'drinks'}">
+            </ng-container>
+        </ion-segment-content>
+        
+        <ion-segment-content id="meats">
+            <ng-container [ngTemplateOutlet]="couponTemplate" [ngTemplateOutletContext]="{ category: 'meats'}">
+            </ng-container>
+        </ion-segment-content>
+    
+    </ion-segment-view>
+
+    <!-- En los ng-template se pueden definir templates reutilizables, siendo el let-nombreVariable la variable que se le usa dentro del template, y lo que viene despues del = el valor que se le tiene que pasar al template por fuera -->
+    <ng-template #couponTemplate let-category="category">
+        <ion-grid>
+                <ion-row>
+                    <!-- Con pipes con argumentos, se usa el caracter ":", y se le puede concatenar varios argumentos separados por ":" -->
+                    <!-- Y ademas se puede encadenar varios pipes -->
+                    @for (coupon of coupons | filterCouponCategory: category; track coupon.idProduct) {
+                        <ion-col size="6">
+                            <ion-card class="rounded" [color]="coupon.active ? 'secondary' : 'light'" (click)="changeActive(coupon)">
+                                <ion-img [src]="coupon.img"/>
+
+                                <ion-card-header class="ion-text-center ion-no-padding ion-padding-top ion-padding-bottom">
+                                    <ion-card-subtitle>{{ coupon.name }}</ion-card-subtitle>
+                                    <ion-card-title>{{ coupon.discount }}%</ion-card-title>
+                                </ion-card-header>
+                            
+                            </ion-card>
+                        </ion-col>
+                    }
+                </ion-row>
+        </ion-grid>
+    </ng-template>
+
+</ion-content>
